@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HangRix - Smart MEP Supports for Revit</title>
+<style>
+  :root { --ink:#1d2329; --slate:#4b5761; --line:#d9dee2; --yel:#f2c230; --card:#ffffff; --bg:#f3f5f6; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Bahnschrift, "Segoe UI", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 24px 64px; }
+  h1 { font-size:2.2rem; margin:0 0 4px; letter-spacing:.5px; }
+  h1 span { border-bottom:6px solid var(--yel); }
+  .lead { color:var(--slate); margin:0 0 32px; }
+  h2 { font-size:1.25rem; margin:36px 0 8px; }
+  ol, ul { padding-left:1.3em; }
+  li { margin:6px 0; }
+  code { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:1px 5px; font-size:.92em; }
+  .note { background:var(--card); border-left:4px solid var(--yel); padding:12px 16px; margin:20px 0; }
+  table { border-collapse:collapse; width:100%; background:var(--card); }
+  td, th { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#eef1f3; }
+
+  .nav { font-size:.92rem; color:var(--slate); margin:0 0 28px; }
+  .nav a { color:var(--ink); }
+  footer { margin-top:48px; color:var(--slate); font-size:.9rem; border-top:1px solid var(--line); padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+<p class="nav"><a href="index.html">HangRix</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="eula.html">End User Licence Agreement</a> &middot; <a href="mailto:nawasolutionmail@gmail.com">Support</a></p>
+
+  <h1><span>HangRix</span></h1>
+  <p class="lead">Pipe, duct and cable tray supports for Revit 2024 - 2027, placed in one run.</p>
+
+  <h2>Before the first run</h2>
+  <ul>
+    <li>Sign in to your Autodesk account in Revit and stay online: HangRix checks its licence when it starts.</li>
+    <li>Load the structural link (slabs, beams) and the architectural link (walls). Without the structural link HangRix
+        assumes a slab and marks those supports <code>ASSUMED-TOP</code>; run Update after loading it.</li>
+    <li>Save the project. HangRix offers to save before a run; the whole run is one undo step (Ctrl+Z).</li>
+  </ul>
+
+  <h2>Place supports</h2>
+  <ol>
+    <li>Tab <b>HangRix</b> &gt; <b>MEP Supports</b>. Select some pipes, ducts or trays first to work only on them.</li>
+    <li><b>Systems</b>: switch systems on or off, choose where each system comes from (this model or a link) and the spacing.</li>
+    <li><b>Details</b>: support type (auto, ceiling, wall, floor) and elevations per system; risers on or off.</li>
+    <li>Run. The results window lists what was placed and, under <b>Needs a look</b>, every element ID that needs your eye.</li>
+  </ol>
+
+  <h2>What the results mean</h2>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td><code>DESIGN-GAP</code></td><td>Two pipes are too close for any clamp. The line gives the gap they have and the gap they need. Move a pipe and run Update.</td></tr>
+    <tr><td><code>NOT-PLACED</code></td><td>No slab or beam on that floor above the element, or no room between walls.</td></tr>
+    <tr><td><code>MOVED-WALL</code></td><td>The support was moved away from a wall the element passes through.</td></tr>
+    <tr><td><code>LONG-ROD</code></td><td>A rod longer than 1200 mm - check the bracing.</td></tr>
+    <tr><td><code>ORPHAN</code></td><td>The pipe, duct or tray of this support was deleted. Remove orphans from the status note (asks first).</td></tr>
+  </table>
+
+  <h2>Keep supports up to date</h2>
+  <p>The <b>Model</b> button turns into <b>Update needed (N)</b> when a pipe, duct or tray that carries supports moves,
+     changes size or insulation, or a link is reloaded. Click it to update those supports. Their IDs and your own edits stay.</p>
+
+  <div class="note">HangRix models supports for coordination and LOD 400. Check every support against your project
+    requirements, the codes that apply and the manufacturer's data before issuing drawings.</div>
+
+  <h2>Files</h2>
+  <p>Settings, the last report (<code>last-report.txt</code>) and the accepted terms are in <code>%APPDATA%\Hangrix</code>.
+     Send <code>last-report.txt</code> with any support question.</p>
+
+<footer>&copy; Nawasolution (operated by Ibraheim Elbosely) &middot; <a href="mailto:nawasolutionmail@gmail.com">nawasolutionmail@gmail.com</a></footer>
+</main>
+</body>
+</html>
